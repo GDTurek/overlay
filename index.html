@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="background:transparent;color:white;font-family:sans-serif;font-size:18px;text-shadow:0 2px 4px black;">
+<div id="status">1. HTML Loaded...</div>
+<script>
+  const USER = 'Turekdjd';
+  const KEY = '7c6def972fe177fb028737ea61f5cbd3';
+
+  document.getElementById('status').textContent = '2. Script started, calling Last.fm...';
+
+  window.gotData = function(data) {
+    document.getElementById('status').textContent = '3. SUCCESS: ' + JSON.stringify(data).slice(0, 200);
+  };
+
+  const s = document.createElement('script');
+  s.src = `https://audioscrobbler.com{USER}&api_key=${KEY}&format=json&limit=1&callback=gotData`;
+  s.onerror = function() {
+    document.getElementById('status').textContent = '3. ERROR: Script tag blocked from loading Last.fm';
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
